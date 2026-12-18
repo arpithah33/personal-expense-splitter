@@ -1,6 +1,6 @@
 # Personal Expense Splitter
 
-A beginner-friendly Java CLI application built with Maven, tested with JUnit 5, and configured with Travis CI for continuous integration.
+A beginner-friendly Java CLI application built with Maven, tested with JUnit 5, automated with CircleCI (and Travis CI), and containerized with Docker.
 
 ## Features
 
@@ -16,14 +16,19 @@ A beginner-friendly Java CLI application built with Maven, tested with JUnit 5, 
 - **Language:** Java 17
 - **Build Tool:** Maven
 - **Testing:** JUnit 5 (`junit-jupiter`)
-- **CI/CD:** Travis CI (`.travis.yml`)
+- **CI/CD:** CircleCI (`.circleci/config.yml`) & Travis CI (`.travis.yml`)
+- **Containerization:** Docker (`Dockerfile`)
 
 ## Project Structure
 
 ```text
 personal-expense-splitter/
+├── .circleci/
+│   └── config.yml
+├── .dockerignore
 ├── .gitignore
 ├── .travis.yml
+├── Dockerfile
 ├── pom.xml
 ├── README.md
 └── src/
@@ -53,22 +58,25 @@ personal-expense-splitter/
    mvn clean package
    ```
 
-3. **Run the application:**
+3. **Run the application locally:**
    ```bash
    java -jar target/personal-expense-splitter-1.0.0.jar
    ```
 
-## GitHub & Travis CI Setup
+## Docker Execution
 
-1. Create a new repository on GitHub (e.g., `personal-expense-splitter`).
-2. Push this project to GitHub:
+1. **Build the Docker image:**
    ```bash
-   git add .
-   git commit -m "Initial commit: Personal Expense Splitter with Travis CI"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/personal-expense-splitter.git
-   git push -u origin main
+   docker build -t personal-expense-splitter .
    ```
-3. Sign in to [Travis CI](https://app.travis-ci.com/) with your GitHub account.
-4. Enable the `personal-expense-splitter` repository in Travis CI.
-5. Every `git push` to GitHub will trigger Travis CI to run `mvn clean test -B`.
+
+2. **Run the interactive CLI container:**
+   ```bash
+   docker run -it --rm personal-expense-splitter
+   ```
+
+## CircleCI Setup
+
+1. Push this repository (including `.circleci/config.yml`) to GitHub.
+2. Open [CircleCI](https://app.circleci.com/), sign in with GitHub, and follow `arpithah33/personal-expense-splitter`.
+3. Every push to `main` automatically runs `mvn clean test -B`, packages the JAR, and publishes JUnit test results and the `.jar` artifact.

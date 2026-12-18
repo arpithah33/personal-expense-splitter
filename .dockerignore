@@ -1,0 +1,9 @@
+target/
+.git/
+.gitignore
+.circleci/
+.travis.yml
+.idea/
+.vscode/
+*.iml
+README.md

@@ -1,0 +1,32 @@
+version: 2.1
+
+jobs:
+  build-and-test:
+    docker:
+      - image: cimg/openjdk:17.0
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - maven-deps-{{ checksum "pom.xml" }}
+            - maven-deps-
+      - run:
+          name: Run JUnit 5 Tests
+          command: mvn clean test -B
+      - run:
+          name: Package Executable JAR
+          command: mvn package -DskipTests -B
+      - save_cache:
+          paths:
+            - ~/.m2
+          key: maven-deps-{{ checksum "pom.xml" }}
+      - store_test_results:
+          path: target/surefire-reports
+      - store_artifacts:
+          path: target/personal-expense-splitter-1.0.0.jar
+          destination: personal-expense-splitter-1.0.0.jar
+
+workflows:
+  build-test-workflow:
+    jobs:
+      - build-and-test
