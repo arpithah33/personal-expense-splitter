@@ -73,4 +73,5 @@ personal-expense-splitter/
 4. Enable the `personal-expense-splitter` repository in Travis CI.
 5. Every `git push` to GitHub will trigger Travis CI to run `mvn clean test -B`.
 Continuous Integration configured using Travis CI.
+Testing Travis CI automatic build trigger.
 
