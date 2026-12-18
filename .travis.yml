@@ -1,0 +1,15 @@
+language: java
+dist: jammy
+
+jdk:
+  - openjdk17
+
+cache:
+  directories:
+    - $HOME/.m2
+
+install:
+  - mvn dependency:go-offline -B
+
+script:
+  - mvn clean test -B
