@@ -1,5 +1,4 @@
 version: 2.1
-
 jobs:
   build-and-test:
     docker:
@@ -8,24 +7,20 @@ jobs:
       - checkout
       - restore_cache:
           keys:
-            - maven-deps-{{ checksum "pom.xml" }}
-            - maven-deps-
+            - maven-v2-{{ checksum "pom.xml" }}
+            - maven-v2-
       - run:
-          name: Run JUnit 5 Tests
-          command: mvn clean test -B
-      - run:
-          name: Package Executable JAR
-          command: mvn package -DskipTests -B
+          name: Build and run tests
+          command: mvn clean verify -B
       - save_cache:
           paths:
             - ~/.m2
-          key: maven-deps-{{ checksum "pom.xml" }}
+          key: maven-v2-{{ checksum "pom.xml" }}
       - store_test_results:
           path: target/surefire-reports
       - store_artifacts:
           path: target/personal-expense-splitter-1.0.0.jar
           destination: personal-expense-splitter-1.0.0.jar
-
 workflows:
   build-test-workflow:
     jobs:

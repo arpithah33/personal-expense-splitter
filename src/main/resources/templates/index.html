@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Splitwise — Personal Expense Splitter</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">split<span>wise.</span></a><span class="tag">SIMPLE GROUP EXPENSES</span></header>
+<main class="shell">
+  <section class="intro"><div class="eyebrow">LESS CALCULATING. MORE LIVING.</div>
+    <h1>Make group expenses<br><em>easy to split.</em></h1>
+    <p>Add your group, enter what was spent, and instantly see who owes whom.</p>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><div class="step">01 / EXPENSE DETAILS</div><h2>Set up your split</h2></div><div class="rupee">₹</div></div>
+    <div class="alert" th:if="${error}" th:text="${error}"></div>
+    <form method="post" action="/split">
+      <label for="participants">Who's in the group?</label>
+      <textarea id="participants" name="participants" rows="3" placeholder="Enter names separated by commas&#10;Example: Asha, Rahul, Kiran" required></textarea>
+      <div class="hint">Use commas or a new line between names. At least two people.</div>
+      <div class="two-col">
+        <div><label for="totalAmount">Total expense (₹)</label><div class="input-wrap"><span>₹</span><input id="totalAmount" name="totalAmount" type="number" min="0.01" step="0.01" placeholder="900.00" required></div></div>
+        <div><label for="paidBy">Who paid?</label><input id="paidBy" name="paidBy" type="text" placeholder="Name of payer" required></div>
+      </div>
+      <button type="submit">Calculate my split <span>→</span></button>
+    </form>
+  </section>
+  <p class="footnote">Equal split · Clear settlements · No sign-up required</p>
+</main>
+</body></html>

@@ -1,82 +1,73 @@
-# Personal Expense Splitter
+# Personal Expense Splitter — Web Edition
 
-A beginner-friendly Java CLI application built with Maven, tested with JUnit 5, automated with CircleCI (and Travis CI), and containerized with Docker.
+A beginner-friendly Java 17 + Spring Boot web application that splits one group expense equally and shows who should pay whom. Currency is displayed in Indian Rupees (₹).
 
 ## Features
+- Enter participant names separated by commas or new lines.
+- Enter the total expense in INR and select the participant who paid.
+- Calculate each person's equal share.
+- Generate a settlement report showing who pays whom.
+- Validate invalid amounts, blank names, duplicate names, invalid participant counts and unknown payers.
+- Automated tests with JUnit 5 and Spring Boot Test.
+- CircleCI pipeline builds the application and runs tests on each GitHub push.
 
-- Enter participant names for a group expense
-- Enter the total expense amount and who paid
-- Split the expense equally among all participants
-- Calculate how much each participant owes
-- Generate a clear summary and settlement report (who pays whom)
-- Validate inputs (negative/zero amounts, empty names, duplicate names, invalid participant counts, and unknown payer)
+## Requirements
+- Java 17
+- Maven 3.8+
+- (Optional) Docker
 
-## Tech Stack
+## Run locally
+```bash
+mvn clean verify
+mvn spring-boot:run
+```
+Open http://localhost:8080 in your browser.
 
-- **Language:** Java 17
-- **Build Tool:** Maven
-- **Testing:** JUnit 5 (`junit-jupiter`)
-- **CI/CD:** CircleCI (`.circleci/config.yml`) & Travis CI (`.travis.yml`)
-- **Containerization:** Docker (`Dockerfile`)
-
-## Project Structure
-
-```text
-personal-expense-splitter/
-├── .circleci/
-│   └── config.yml
-├── .dockerignore
-├── .gitignore
-├── .travis.yml
-├── Dockerfile
-├── pom.xml
-├── README.md
-└── src/
-    ├── main/
-    │   └── java/
-    │       └── com/
-    │           └── expensesplitter/
-    │               ├── ExpenseCalculator.java
-    │               ├── ExpenseSplitterApp.java
-    │               └── Settlement.java
-    └── test/
-        └── java/
-            └── com/
-                └── expensesplitter/
-                    └── ExpenseCalculatorTest.java
+## Build an executable JAR
+```bash
+mvn clean package
+java -jar target/personal-expense-splitter-1.0.0.jar
 ```
 
-## Local Setup & Execution
+## Example
+Participants: Asha, Rahul, Kiran  
+Total expense: ₹900  
+Paid by: Asha  
 
-1. **Run unit tests:**
-   ```bash
-   mvn clean test
-   ```
+Each person's share: ₹300  
+- Rahul pays Asha: ₹300
+- Kiran pays Asha: ₹300
 
-2. **Package the JAR:**
-   ```bash
-   mvn clean package
-   ```
+## Run with Docker
+```bash
+docker build -t personal-expense-splitter .
+docker run --rm -p 8080:8080 personal-expense-splitter
+```
+Then open http://localhost:8080.
 
-3. **Run the application locally:**
-   ```bash
-   java -jar target/personal-expense-splitter-1.0.0.jar
-   ```
+## CI/CD
+CircleCI configuration is in `.circleci/config.yml`. On each push to the connected GitHub repository, CircleCI checks out the code, runs `mvn clean verify`, stores test results and archives the executable JAR. A `.travis.yml` file is also included for environments where Travis CI is used.
 
-## Docker Execution
-
-1. **Build the Docker image:**
-   ```bash
-   docker build -t personal-expense-splitter .
-   ```
-
-2. **Run the interactive CLI container:**
-   ```bash
-   docker run -it --rm personal-expense-splitter
-   ```
-
-## CircleCI Setup
-
-1. Push this repository (including `.circleci/config.yml`) to GitHub.
-2. Open [CircleCI](https://app.circleci.com/), sign in with GitHub, and follow `arpithah33/personal-expense-splitter`.
-3. Every push to `main` automatically runs `mvn clean test -B`, packages the JAR, and publishes JUnit test results and the `.jar` artifact.
+## Project structure
+```text
+src/
+  main/
+    java/com/expensesplitter/
+      ExpenseSplitterWebApplication.java
+      ExpenseController.java
+      ExpenseCalculator.java
+      Settlement.java
+    resources/
+      templates/
+        index.html
+        result.html
+      static/css/style.css
+  test/java/com/expensesplitter/
+    ExpenseCalculatorTest.java
+    ExpenseControllerTest.java
+pom.xml
+.circleci/config.yml
+.travis.yml
+Dockerfile
+README.md
+```

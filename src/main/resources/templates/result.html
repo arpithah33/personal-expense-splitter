@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your settlement — Splitwise</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="topbar"><a class="brand" href="/">split<span>wise.</span></a><span class="tag">YOUR SETTLEMENT</span></header>
+<main class="shell result-shell">
+  <section class="intro"><div class="eyebrow">02 / ALL SET</div><h1>Here's the <em>breakdown.</em></h1><p>Your group expense has been split equally.</p></section>
+  <section class="summary-grid">
+    <div class="metric"><span>TOTAL EXPENSE</span><strong>₹<span th:text="${formattedTotal}"></span></strong></div>
+    <div class="metric"><span>EACH PERSON'S SHARE</span><strong>₹<span th:text="${formattedShare}"></span></strong></div>
+    <div class="metric"><span>PAID BY</span><strong th:text="${payer}"></strong></div>
+  </section>
+  <section class="panel">
+    <div class="step">03 / SETTLEMENT REPORT</div><h2>Who pays whom?</h2>
+    <div class="settlement" th:each="item : ${settlements}">
+      <div class="avatar" th:text="${#strings.substring(item.payer,0,1).toUpperCase()}"></div>
+      <div class="transfer"><strong th:text="${item.payer}"></strong><span> pays </span><strong th:text="${item.payee}"></strong></div>
+      <div class="amount">₹<span th:text="${#numbers.formatDecimal(item.amount,1,'COMMA',2,'POINT')}"></span></div>
+    </div>
+    <div class="empty" th:if="${#lists.isEmpty(settlements)}">No payments are due.</div>
+    <a class="secondary" href="/">← Split another expense</a>
+  </section>
+  <p class="footnote">Everyone's share is calculated equally across the group.</p>
+</main></body></html>

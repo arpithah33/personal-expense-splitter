@@ -1,14 +1,9 @@
-
 language: java
 dist: jammy
-
 jdk:
   - openjdk17
-
 cache:
   directories:
     - $HOME/.m2
-
 script:
-  - mvn clean test -B
-
+  - mvn clean verify -B
